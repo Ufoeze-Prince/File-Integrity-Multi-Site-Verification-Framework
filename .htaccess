@@ -1,0 +1,12 @@
+# Block .env, .git and other hidden files
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+
+# Block Composer files
+<FilesMatch "^composer\.(json|lock)$">
+    Require all denied
+</FilesMatch>
+
+# Nothing in these folders should be reachable from the browser
+RedirectMatch 403 (^|/)(vendor|bin|database|includes|pages)(/|$)
